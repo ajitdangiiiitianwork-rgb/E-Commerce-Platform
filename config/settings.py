@@ -128,7 +128,7 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'static'
 STATICFILES_DIRS = [
-  'config/static',
+  BASE_DIR / 'config' / 'static',
 ]
 
 # Media files configuration
