@@ -1,5 +1,6 @@
 from django.contrib import admin
-from .models import Account
+from .models import Account, UserProfile
+from django.utils.html import format_html
 
 
 class AccountAdmin(admin.ModelAdmin):
@@ -12,4 +13,13 @@ class AccountAdmin(admin.ModelAdmin):
   list_filter = ()
   fieldsets = ()
 
+class UserProfileAdmin(admin.ModelAdmin):
+  def thumbnail(self, object):
+    if object.profile_picture:
+      return format_html('<img src="{}" width="30" style="border-radius: 50%;">', object.profile_picture.url)
+    return "-"
+  thumbnail.short_description = "User Profile Picture"
+  list_display = ('thumbnail' ,'user', 'city', 'state', 'country')
+
 admin.site.register(Account, AccountAdmin)
+admin.site.register(UserProfile, UserProfileAdmin)
