@@ -21,7 +21,7 @@
 						<div class="card-body">
 							<h5>Total Orders</h5>
 							<h4>{{order_count}}</h4>
-							<a href="">View orders</a>
+							<a href="{% url 'my_orders' %}">View orders</a>
 						</div>
 					</div>
 				</div>
@@ -29,7 +29,7 @@
 				<div class="col-md-6">
 					<div class="card" style="text-align: center;">
 						<div class="card-body">
-							<img src="https://www.w3schools.com/howto/img_avatar.png" alt="User Profile Picture" width="50" height="50" style="border-radius: 540%;">
+							<img src="{{userprofile.profile_picture.url}}" alt="User Profile Picture" width="50" height="50" style="border-radius: 540%;">
 							<p class="mb-0">{{user.email}}</p>
 							<p>{{user.phone_number}}</p>
 						</div>
